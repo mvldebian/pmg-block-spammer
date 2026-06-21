@@ -12,11 +12,14 @@
 # pmgsh create /config/ruledb/who --name PMG-Blacklist
 # pmgsh create /config/ruledb/who --name PMG-Whitelist
 #
-# Para obter os ID's das Whos, execute:
+# Para obter os ID's das Whos, necessários para o script execute:
 # pmgsh get /config/ruledb/who
 #
+# Para criar a regra de MailFilter automaticamente execute:
+# pmgsh create /config/ruledb/rules --name "PMG-Block-Spammers" --priority 99 --direction 1 --active 1
+#
 # Agendamento do script no contrab, rodando à cada 10 minutos
-# */10 * * * *  root    /caminho/para/pmg-block-spammer.sh >> /var/log/pmg-block-spammer.log 2>&1
+# */10 * * * *    /caminho/para/pmg-block-spammer.sh >> /var/log/pmg-block-spammer.log 2>&1
 # ======================================================================================================
 
 LIMITE=25
